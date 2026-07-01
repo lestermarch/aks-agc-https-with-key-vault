@@ -1,0 +1,15 @@
+{
+  "issuerParameters": { "name": "Self" },
+  "keyProperties": {
+    "exportable": true,
+    "keySize": 2048,
+    "keyType": "RSA",
+    "reuseKey": true
+  },
+  "secretProperties": { "contentType": "application/x-pkcs12" },
+  "x509CertificateProperties": {
+    "subject": "CN=demo-app.example.com",
+    "subjectAlternativeNames": { "dnsNames": ["demo-app.example.com"] },
+    "validityInMonths": 12
+  }
+}

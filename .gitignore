@@ -1,0 +1,16 @@
+# Local env / secrets
+.env
+*.pfx
+*.pem
+*.key
+*.crt
+
+# Kube / cloud config
+kubeconfig
+*.kubeconfig
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

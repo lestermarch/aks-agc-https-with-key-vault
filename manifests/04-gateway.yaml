@@ -1,0 +1,43 @@
+# Shared Gateway (platform-owned) with an HTTP and an HTTPS listener.
+#
+# BYO deployment model: the Gateway references a pre-created Application Gateway for
+# Containers (AGC) resource via the alb-id annotation and a named frontend.
+#
+# Substitute:
+#   ${AGC_RESOURCE_ID} - resource ID of the AGC trafficControllers resource
+#   ${FRONTEND_NAME}   - name of the AGC frontend (e.g. fe-demo)
+#
+# The HTTPS listener terminates TLS using demo-tls-secret (produced by ESO).
+# allowedRoutes.namespaces.from: All lets HTTPRoutes in application namespaces attach
+# to this shared Gateway across namespaces.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: demo-gateway
+  namespace: platform-ingress
+  annotations:
+    alb.networking.azure.io/alb-id: "${AGC_RESOURCE_ID}"
+spec:
+  gatewayClassName: azure-alb-external
+  addresses:
+    - type: alb.networking.azure.io/alb-frontend
+      value: "${FRONTEND_NAME}"
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https
+      port: 443
+      protocol: HTTPS
+      allowedRoutes:
+        namespaces:
+          from: All
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            group: ""
+            name: demo-tls-secret
